@@ -1,0 +1,24 @@
+{
+  "name": "phishsim",
+  "version": "1.0.0",
+  "description": "Phishing Simulation and Security Awareness Platform",
+  "private": true,
+  "workspaces": [
+    "src/backend",
+    "src/frontend",
+    "src/shared"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "npm run dev --workspace=src/backend",
+    "dev:frontend": "npm run dev --workspace=src/frontend",
+    "build": "npm run build --workspace=src/backend && npm run build --workspace=src/frontend",
+    "start": "npm run start --workspace=src/backend",
+    "lint": "npm run lint --workspaces",
+    "test": "npm run test --workspaces"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "typescript": "^5.3.3"
+  }
+}
